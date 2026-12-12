@@ -21,7 +21,8 @@ pub fn decrypt_share_v2_bytes(
     key_hex: &str,
     pin: Option<&str>,
 ) -> Result<Vec<u8>, String> {
-    let key_bytes = Zeroizing::new(hex::decode(key_hex).map_err(|_| "Invalid key hex".to_string())?);
+    let key_bytes =
+        Zeroizing::new(hex::decode(key_hex).map_err(|_| "Invalid key hex".to_string())?);
     if key_bytes.len() != 32 {
         return Err(format!(
             "Invalid key length: expected 32 bytes, got {}",
@@ -184,8 +185,13 @@ mod tests {
         // Test PIN-derived PBKDF2-HMAC-SHA512 (600,000 iter) matching share_api::derive_key_from_pin
         let pin = "1234";
         let mut pin_key = [0u8; 32];
-        pbkdf2::<Hmac<Sha512>>(&key_bytes, pin.as_bytes(), PIN_PBKDF2_ITERATIONS, &mut pin_key)
-            .unwrap();
+        pbkdf2::<Hmac<Sha512>>(
+            &key_bytes,
+            pin.as_bytes(),
+            PIN_PBKDF2_ITERATIONS,
+            &mut pin_key,
+        )
+        .unwrap();
         let pin_cipher = Aes256Gcm::new_from_slice(&pin_key).unwrap();
         let pin_ct = pin_cipher
             .encrypt(

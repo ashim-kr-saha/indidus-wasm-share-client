@@ -26,3 +26,6 @@ getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [package.metadata.wasm-pack.profile.release]
 wasm-opt = false
+
+[lints]
+workspace = true
